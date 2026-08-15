@@ -10792,14 +10792,14 @@ public class ApplicationController implements Initializable {
 					}
 
 					if(index==0){
-						analysis	+= "index="+index+", version=local";
-						name		+= "index="+index+", version=local";
+						analysis	+= "version_index="+index+", version=local";
+						name		+= "version_index="+index+", version=local";
 					}else if(index==1){
-						analysis	+= "index="+index+", version=global";
-						name		+= "index="+index+", version=global";
+						analysis	+= "version_index="+index+", version=global";
+						name		+= "version_index="+index+", version=global";
 					}else if(index>0 && strVersion!=null){
-						analysis	+= "index="+index+", version="+strVersion+", VERSYM_HIDDEN(0x8000)";
-						name		+= ":index="+index+", version="+strVersion+", VERSYM_HIDDEN(0x8000)";
+						analysis	+= "version_index="+index+", version="+strVersion+", VERSYM_HIDDEN(0x8000)";
+						name		+= ":version_index="+index+", version="+strVersion+", VERSYM_HIDDEN(0x8000)";
 
 						TreeItem<EPlusViewerTreeTableRecord> symbol		= SYMTAB_Item.getChildren().get(count);
 						if(symbol!=null){
@@ -10813,8 +10813,8 @@ public class ApplicationController implements Initializable {
 							}
 						}
 					}else{
-						analysis	+= "index="+index+", VERSYM_HIDDEN(0x8000)";
-						name		+= ":index="+index+", VERSYM_HIDDEN(0x8000)";
+						analysis	+= "version_index="+index+", VERSYM_HIDDEN(0x8000)";
+						name		+= ":version_index="+index+", VERSYM_HIDDEN(0x8000)";
 					}
 				}else{	// default
 					index		= (v&0x7ff);
@@ -10823,14 +10823,14 @@ public class ApplicationController implements Initializable {
 					}
 
 					if(index==0){
-						analysis	+= "index="+index+", version=local";
-						name		+= "index="+index+", version=local";
+						analysis	+= "version_index="+index+", version=local";
+						name		+= "version_index="+index+", version=local";
 					}else if(index==1){
-						analysis	+= "index="+index+", version=global";
-						name		+= "index="+index+", version=global";
+						analysis	+= "version_index="+index+", version=global";
+						name		+= "version_index="+index+", version=global";
 					}else if(index>0 && strVersion!=null){
-						analysis	+= "index="+index+", version="+strVersion;
-						name		+= ":index="+index+", version="+strVersion;
+						analysis	+= "version_index="+index+", version="+strVersion;
+						name		+= ":version_index="+index+", version="+strVersion;
 
 						TreeItem<EPlusViewerTreeTableRecord> symbol		= SYMTAB_Item.getChildren().get(count);
 						TreeItem<EPlusViewerTreeTableRecord> st_shndx	= symbol.getChildren().get(5);
@@ -10854,8 +10854,8 @@ public class ApplicationController implements Initializable {
 							}
 						}
 					}else{
-						analysis	+= "index="+index;
-						name		+= "index="+index;
+						analysis	+= "version_index="+index;
+						name		+= "version_index="+index;
 					}
 				}
 				notes		= VERSYM_TABLE_Notes;
@@ -10961,14 +10961,14 @@ public class ApplicationController implements Initializable {
 					}
 
 					if(index==0){
-						analysis	+= "index="+index+", version=local";
-						name		+= "index="+index+", version=local";
+						analysis	+= "version_index="+index+", version=local";
+						name		+= "version_index="+index+", version=local";
 					}else if(index==1){
-						analysis	+= "index="+index+", version=global";
-						name		+= "index="+index+", version=global";
+						analysis	+= "version_index="+index+", version=global";
+						name		+= "version_index="+index+", version=global";
 					}else if(index>0 && strVersion!=null){
-						analysis	+= "index="+index+", version="+strVersion+", VERSYM_HIDDEN(0x8000)";
-						name		+= ":index="+index+", version="+strVersion+", VERSYM_HIDDEN(0x8000)";
+						analysis	+= "version_index="+index+", version="+strVersion+", VERSYM_HIDDEN(0x8000)";
+						name		+= ":version_index="+index+", version="+strVersion+", VERSYM_HIDDEN(0x8000)";
 
 						TreeItem<EPlusViewerTreeTableRecord> symbol = SYMTAB_Item.getChildren().get(count);
 						if(symbol!=null){
@@ -10982,8 +10982,8 @@ public class ApplicationController implements Initializable {
 							}
 						}
 					}else{
-						analysis	+= "index="+index+", VERSYM_HIDDEN(0x8000)";
-						name		+= ":index="+index+", VERSYM_HIDDEN(0x8000)";
+						analysis	+= "version_index="+index+", VERSYM_HIDDEN(0x8000)";
+						name		+= ":version_index="+index+", VERSYM_HIDDEN(0x8000)";
 					}
 				}else{	// default
 					index		= (v&0x7ff);
@@ -10992,14 +10992,14 @@ public class ApplicationController implements Initializable {
 					}
 
 					if(index==0){
-						analysis	+= "index="+index+", version=local";
-						name		+= "index="+index+", version=local";
+						analysis	+= "version_index="+index+", version=local";
+						name		+= "version_index="+index+", version=local";
 					}else if(index==1){
-						analysis	+= "index="+index+", version=global";
-						name		+= "index="+index+", version=global";
+						analysis	+= "version_index="+index+", version=global";
+						name		+= "version_index="+index+", version=global";
 					}else if(index>0 && strVersion!=null){
-						analysis	+= "index="+index+", version="+strVersion;
-						name		+= ":index="+index+", version="+strVersion;
+						analysis	+= "version_index="+index+", version="+strVersion;
+						name		+= ":version_index="+index+", version="+strVersion;
 
 						TreeItem<EPlusViewerTreeTableRecord> symbol		= SYMTAB_Item.getChildren().get(count);
 						TreeItem<EPlusViewerTreeTableRecord> st_shndx	= symbol.getChildren().get(3);
@@ -11022,8 +11022,8 @@ public class ApplicationController implements Initializable {
 							}
 						}
 					}else{
-						analysis	+= "index="+index;
-						name		+= ":index="+index;
+						analysis	+= "version_index="+index;
+						name		+= ":version_index="+index;
 					}
 				}
 				notes		= VERSYM_TABLE_Notes;
@@ -11258,7 +11258,7 @@ public class ApplicationController implements Initializable {
 				}
 				v			= getStringToInt(value, false);
 				analysis	= "";
-				analysis	+= v;
+				analysis	+= "version_index="+v;
 				notes		= VERDEF_TABLE_vd_ndx_Notes;
 				beforesize	= size;
 
@@ -11276,6 +11276,8 @@ public class ApplicationController implements Initializable {
 
 				//索引保存
 				index = v;
+
+				VERDEF_TABLE.setName(VERDEF_TABLE.getName()+":"+analysis);
 
 
 				//0x06	Elf32_Half	vd_cnt
@@ -11442,7 +11444,7 @@ public class ApplicationController implements Initializable {
 				VERDEF_TABLE_Item.getChildren().add(vd_next_Item);
 
 				//参照先のVerdauxArrayを作成
-				makeVerdauxArray(vd_aux_Item, vdauxAddr, vdauxVaddr, vdauxEntryCount, index, flags, strStrVaddr, strStrDataSize);
+				makeVerdauxArray(vd_aux_Item, vdauxAddr, vdauxVaddr, vdauxEntryCount, index, flags, strStrVaddr, strStrDataSize, VERDEF_TABLE);
 
 				count++;
 			}
@@ -11654,7 +11656,7 @@ public class ApplicationController implements Initializable {
 				}
 				v			= getStringToInt(value, false);
 				analysis	= "";
-				analysis	+= v;
+				analysis	+= "version_index="+v;
 				notes		= VERDEF_TABLE_vd_ndx_Notes;
 				beforesize	= size;
 
@@ -11672,6 +11674,8 @@ public class ApplicationController implements Initializable {
 
 				//索引保存
 				index = v;
+
+				VERDEF_TABLE.setName(VERDEF_TABLE.getName()+":"+analysis);
 
 
 				//0x06	Elf64_Half	vd_cnt
@@ -11838,14 +11842,14 @@ public class ApplicationController implements Initializable {
 				VERDEF_TABLE_Item.getChildren().add(vd_next_Item);
 
 				//参照先のVerdauxArrayを作成
-				makeVerdauxArray(vd_aux_Item, vdauxAddr, vdauxVaddr, vdauxEntryCount, index, flags, strStrVaddr, strStrDataSize);
+				makeVerdauxArray(vd_aux_Item, vdauxAddr, vdauxVaddr, vdauxEntryCount, index, flags, strStrVaddr, strStrDataSize, VERDEF_TABLE);
 
 				count++;
 			}
 		}
 	}
 
-	private void makeVerdauxArray(TreeItem<EPlusViewerTreeTableRecord> item, String vdauxAddr, String vdauxVaddr, int vdauxEntryCount, Integer index, int flags, String strStrVaddr, String strStrDataSize){
+	private void makeVerdauxArray(TreeItem<EPlusViewerTreeTableRecord> item, String vdauxAddr, String vdauxVaddr, int vdauxEntryCount, Integer index, int flags, String strStrVaddr, String strStrDataSize, EPlusViewerTreeTableRecord VERDEF_TABLE){
 
 		if(ELFCLASS==ELFCLASS32){	//32bit
 			//開始アドレス取得
@@ -11978,6 +11982,9 @@ public class ApplicationController implements Initializable {
 				if(v>=0 && v<strDataSize){
 					rtnStrVal = makeDynamicSymbolName(vda_name_Item, strStrVaddr, strStrDataSize, v);
 					VERDAUX.setName(VERDAUX.getName()+":"+rtnStrVal);
+					if(count==0){
+						VERDEF_TABLE.setName(VERDEF_TABLE.getName()+", "+rtnStrVal);
+					}
 
 					//バージョン保存
 					strVersion = rtnStrVal;
@@ -12175,6 +12182,10 @@ public class ApplicationController implements Initializable {
 				if(v>=0 && v<strDataSize){
 					rtnStrVal = makeDynamicSymbolName(vda_name_Item, strStrVaddr, strStrDataSize, v);
 					VERDAUX.setName(VERDAUX.getName()+":"+rtnStrVal);
+
+					if(count==0){
+						VERDEF_TABLE.setName(VERDEF_TABLE.getName()+", "+rtnStrVal);
+					}
 
 					//バージョン保存
 					strVersion = rtnStrVal;
@@ -13080,9 +13091,9 @@ public class ApplicationController implements Initializable {
 				v			= getStringToInt(value, false);
 				analysis	= "";
 				if((v&0x8000)!=0){	//hidden
-					analysis	+= (v&0x7fff)+", hidden(0x8000)";
+					analysis	+= "version_index="+(v&0x7fff)+", hidden(0x8000)";
 				}else{
-					analysis	+= (v&0x7fff);
+					analysis	+= "version_index="+(v&0x7fff);
 				}
 				notes		= VERNAUX_vna_other_Notes;
 				beforesize	= size;
@@ -13101,6 +13112,8 @@ public class ApplicationController implements Initializable {
 
 				//索引保存
 				index = (v&0x7ff);
+
+				VERNAUX.setName(VERNAUX.getName()+":"+analysis);
 
 
 				//0x08	Elf32_Word	vna_name
@@ -13145,7 +13158,7 @@ public class ApplicationController implements Initializable {
 				//name取得
 				if(v>=0 && v<strDataSize){
 					rtnStrVal = makeDynamicSymbolName(vna_name_Item, strStrVaddr, strStrDataSize, v);
-					VERNAUX.setName(VERNAUX.getName()+":"+rtnStrVal);
+					VERNAUX.setName(VERNAUX.getName()+", "+rtnStrVal);
 
 					//バージョン保存
 					strVersion = rtnStrVal;
@@ -13405,9 +13418,9 @@ public class ApplicationController implements Initializable {
 				v			= getStringToInt(value, false);
 				analysis	= "";
 				if((v&0x8000)!=0){	//hidden
-					analysis	+= (v&0x7fff)+", hidden(0x8000)";
+					analysis	+= "version_index="+(v&0x7fff)+", hidden(0x8000)";
 				}else{
-					analysis	+= (v&0x7fff);
+					analysis	+= "version_index="+(v&0x7fff);
 				}
 				notes		= VERNAUX_vna_other_Notes;
 				beforesize	= size;
@@ -13426,6 +13439,8 @@ public class ApplicationController implements Initializable {
 
 				//索引保存
 				index = (v&0x7ff);
+
+				VERNAUX.setName(VERNAUX.getName()+":"+analysis);
 
 
 				//0x08	Elf64_Word	vna_name
@@ -13470,7 +13485,7 @@ public class ApplicationController implements Initializable {
 				//name取得
 				if(v>=0 && v<strDataSize){
 					rtnStrVal = makeDynamicSymbolName(vna_name_Item, strStrVaddr, strStrDataSize, v);
-					VERNAUX.setName(VERNAUX.getName()+":"+rtnStrVal);
+					VERNAUX.setName(VERNAUX.getName()+", "+rtnStrVal);
 
 					//バージョン保存
 					strVersion = rtnStrVal;
