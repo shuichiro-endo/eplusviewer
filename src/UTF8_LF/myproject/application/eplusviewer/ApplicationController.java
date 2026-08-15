@@ -300,6 +300,9 @@ public class ApplicationController implements Initializable {
 	private String ELF_PROGRAM_DATA_path_Notes				= "";
 
 	//
+	private String String_Notes								= "";
+
+	//
 	private String ELF_DYNAMIC_Entry_Data_Notes				= "";
 
 	//
@@ -5752,12 +5755,15 @@ public class ApplicationController implements Initializable {
 
 				makeElfDynamic(ELF_PROGRAM_DATA_Item, ph);
 
-			}else if(getStringToInt(ph.getP_type_str(), false)==PT_NOTE){
+			}else if(getStringToInt(ph.getP_type_str(), false)==PT_NOTE ||
+					 getStringToInt(ph.getP_type_str(), false)==PT_GNU_PROPERTY){
 
 				makeElfNote(ELF_PROGRAM_DATA_Item, ph);
 
 			}else if(getStringToInt(ph.getP_type_str(), false)==PT_GNU_EH_FRAME){
+
 				makeEhFrameHdr(ELF_PROGRAM_DATA_Item, ph);
+
 			}
 
 		}else if(ELFCLASS==ELFCLASS64){	//64bit
@@ -5859,7 +5865,8 @@ public class ApplicationController implements Initializable {
 
 				makeElfDynamic(ELF_PROGRAM_DATA_Item, ph);
 
-			}else if(getStringToInt(ph.getP_type_str(), false)==PT_NOTE){
+			}else if(getStringToInt(ph.getP_type_str(), false)==PT_NOTE ||
+					 getStringToInt(ph.getP_type_str(), false)==PT_GNU_PROPERTY){
 
 				makeElfNote(ELF_PROGRAM_DATA_Item, ph);
 
@@ -6664,7 +6671,8 @@ public class ApplicationController implements Initializable {
 				case DT_STRTAB:
 					strStrVaddr		= map.get(String.format("%08X", DT_STRTAB).toUpperCase());
 					strStrDataSize	= map.get(String.format("%08X", DT_STRSZ).toUpperCase());
-					makeDynamicEntryData(item1, strStrVaddr, strStrDataSize);
+//					makeDynamicEntryData(item1, strStrVaddr, strStrDataSize);
+					makeString(item1, null, strStrVaddr, strStrDataSize);
 					break;
 				case DT_SYMTAB:
 					strSymVaddr		= map.get(String.format("%08X", DT_SYMTAB).toUpperCase());
@@ -7612,7 +7620,8 @@ public class ApplicationController implements Initializable {
 				case DT_STRTAB:
 					strStrVaddr		= map.get(String.format("%016X", DT_STRTAB).toUpperCase());
 					strStrDataSize	= map.get(String.format("%016X", DT_STRSZ).toUpperCase());
-					makeDynamicEntryData(item1, strStrVaddr, strStrDataSize);
+//					makeDynamicEntryData(item1, strStrVaddr, strStrDataSize);
+					makeString(item1, null, strStrVaddr, strStrDataSize);
 					break;
 				case DT_SYMTAB:
 					strSymVaddr		= map.get(String.format("%016X", DT_SYMTAB).toUpperCase());
@@ -18199,6 +18208,7 @@ public class ApplicationController implements Initializable {
 				makeElfSymbolTable(ELF_SECTION_DATA_Item, sh);
 				break;
 			case SHT_STRTAB		:
+				makeString(ELF_SECTION_DATA_Item, sh.getSh_offset_str(), sh.getSh_addr_str(), sh.getSh_size_str());
 				break;
 			case SHT_RELA		:
 				makeElfRelocationAddendTable(ELF_SECTION_DATA_Item, sh);
@@ -18365,6 +18375,7 @@ public class ApplicationController implements Initializable {
 				makeElfSymbolTable(ELF_SECTION_DATA_Item, sh);
 				break;
 			case SHT_STRTAB		:
+				makeString(ELF_SECTION_DATA_Item, sh.getSh_offset_str(), sh.getSh_addr_str(), sh.getSh_size_str());
 				break;
 			case SHT_RELA		:
 				makeElfRelocationAddendTable(ELF_SECTION_DATA_Item, sh);
@@ -34719,7 +34730,8 @@ public class ApplicationController implements Initializable {
 				case DT_STRTAB:
 					strStrVaddr		= map.get(String.format("%08X", DT_STRTAB).toUpperCase());
 					strStrDataSize	= map.get(String.format("%08X", DT_STRSZ).toUpperCase());
-					makeDynamicEntryData(item1, strStrVaddr, strStrDataSize);
+//					makeDynamicEntryData(item1, strStrVaddr, strStrDataSize);
+					makeString(item1, null, strStrVaddr, strStrDataSize);
 					break;
 				case DT_SYMTAB:
 					strSymVaddr		= map.get(String.format("%08X", DT_SYMTAB).toUpperCase());
@@ -35670,7 +35682,8 @@ public class ApplicationController implements Initializable {
 				case DT_STRTAB:
 					strStrVaddr		= map.get(String.format("%016X", DT_STRTAB).toUpperCase());
 					strStrDataSize	= map.get(String.format("%016X", DT_STRSZ).toUpperCase());
-					makeDynamicEntryData(item1, strStrVaddr, strStrDataSize);
+//					makeDynamicEntryData(item1, strStrVaddr, strStrDataSize);
+					makeString(item1, null, strStrVaddr, strStrDataSize);
 					break;
 				case DT_SYMTAB:
 					strSymVaddr		= map.get(String.format("%016X", DT_SYMTAB).toUpperCase());
@@ -40201,6 +40214,199 @@ public class ApplicationController implements Initializable {
 				//サイズ更新
 				ELF_NOTE.setSize(String.format("%08X", sizeCount).toUpperCase());
 
+				count++;
+			}
+		}
+	}
+
+	private void makeString(TreeItem<EPlusViewerTreeTableRecord> item, String strAddr, String strVaddr, String strDataSize) {
+
+		if(ELFCLASS==ELFCLASS32){	//32bit
+			//開始アドレス取得
+			int startAddr32		= 0;
+
+			//データ取得用
+			int dataSize	= 0;
+			byte[] data		= null;
+
+			//設定用変数
+			String name		= "";
+			int raw			= 0;
+			int rawAddr		= 0;
+			int rva			= 0;
+			int lma			= 0;
+			int offset		= 0;
+			int size		= 0;
+			int beforesize	= 0;
+			String value	= "";
+			String analysis = "";
+			String notes	= "";
+			String strPaddr	= null;
+
+			//カウント
+			int sizeCount	= 0;
+			int count		= 0;
+
+			//データ開始アドレスとサイズを取得
+			if(strAddr!=null){
+				startAddr32	= getStringToInt(strAddr, false);
+			}else{
+				startAddr32	= getStringToInt(getVaddrToFileoffset(strVaddr, false), false);
+			}
+			dataSize	= getStringToInt(strDataSize, false);
+			data		= getBintableBytes(startAddr32, dataSize);
+
+			rawAddr	= startAddr32;
+			raw		= rawAddr;
+			offset	= 0;
+			if(strVaddr!=null){
+				rva			= getStringToInt(strVaddr, false);
+				strPaddr	= getVaddrToPaddr(strVaddr);
+			}
+			if(strPaddr!=null){
+				lma			= getStringToInt(strPaddr, false);
+			}
+
+
+			while(sizeCount<dataSize){
+
+				size	= 1;
+
+				while(sizeCount+size-1<dataSize && data[sizeCount+size-1]!='\0'){
+					size++;
+				}
+
+
+				//0x00	Variable	String[]
+				name		= "String["+count+"]";
+				rawAddr		+= beforesize;
+				raw			= rawAddr;
+				if(rva!=0){
+					rva	+= beforesize;
+				}
+				if(lma!=0){
+					lma	+= beforesize;
+				}
+				offset	+= beforesize;
+				value		= "";
+				analysis	= "";
+				for(int i=offset; i<offset+size; i++){
+					value		+= String.format("%02X", data[i]).toUpperCase();
+					analysis	+= String.format("%c", data[i]);
+				}
+				notes		= String_Notes;
+				beforesize	= size;
+
+				EPlusViewerTreeTableRecord string	= null;
+				if((strVaddr!=null && strPaddr!=null) && (rva!=0 && lma!=0)){
+					string	= new EPlusViewerTreeTableRecord(name, String.format("%08X", raw).toUpperCase(), String.format("%08X", rva).toUpperCase(), String.format("%08X", lma).toUpperCase(), String.format("%08X", offset).toUpperCase(), String.format("%08X", size).toUpperCase(), value, analysis, notes);
+				}else if(strVaddr!=null && rva!=0){
+					string	= new EPlusViewerTreeTableRecord(name, String.format("%08X", raw).toUpperCase(), String.format("%08X", rva).toUpperCase(), String.format("%08X", offset).toUpperCase(), String.format("%08X", size).toUpperCase(), value, analysis, notes);
+				}else{
+					string	= new EPlusViewerTreeTableRecord(name, String.format("%08X", raw).toUpperCase(), String.format("%08X", offset).toUpperCase(), String.format("%08X", size).toUpperCase(), value, analysis, notes);
+				}
+				TreeItem<EPlusViewerTreeTableRecord> string_Item	= new TreeItem<>(string);
+//				string_Item.setExpanded(true);
+				item.getChildren().add(string_Item);
+
+				string.setName(string.getName()+":"+analysis);
+
+				sizeCount	+= size;
+				count++;
+			}
+		}else if(ELFCLASS==ELFCLASS64){	//64bit
+			//開始アドレス取得
+			long startAddr64	= 0;
+			int startAddr32		= 0;
+
+			//データ取得用
+			int dataSize	= 0;
+			byte[] data		= null;
+
+			//設定用変数
+			String name		= "";
+			int raw			= 0;
+			int rawAddr		= 0;
+			long rva		= 0;
+			long lma		= 0;
+			int offset		= 0;
+			int size		= 0;
+			int beforesize	= 0;
+			String value	= "";
+			String analysis = "";
+			String notes	= "";
+			String strPaddr	= null;
+
+			//カウント
+			int sizeCount	= 0;
+			int count		= 0;
+
+			//データ開始アドレスとサイズを取得
+			if(strAddr!=null){
+				startAddr64	= getStringToLong(strAddr, false);
+			}else{
+				startAddr64	= getStringToLong(getVaddrToFileoffset(strVaddr, false), false);
+			}
+			startAddr32 = (int)startAddr64;
+			dataSize	= (int)getStringToLong(strDataSize, false);
+			data		= getBintableBytes(startAddr32, dataSize);
+
+			rawAddr	= startAddr32;
+			raw		= rawAddr;
+			offset	= 0;
+			if(strVaddr!=null){
+				rva			= getStringToLong(strVaddr, false);
+				strPaddr	= getVaddrToPaddr(strVaddr);
+			}
+			if(strPaddr!=null){
+				lma			= getStringToLong(strPaddr, false);
+			}
+
+
+			while(sizeCount<dataSize){
+
+				size	= 1;
+
+				while(sizeCount+size-1<dataSize && data[sizeCount+size-1]!='\0'){
+					size++;
+				}
+
+
+				//0x00	Variable	String[]
+				name		= "String["+count+"]";
+				rawAddr		+= beforesize;
+				raw			= rawAddr;
+				if(rva!=0){
+					rva	+= beforesize;
+				}
+				if(lma!=0){
+					lma	+= beforesize;
+				}
+				offset	+= beforesize;
+				value		= "";
+				analysis	= "";
+				for(int i=offset; i<offset+size; i++){
+					value		+= String.format("%02X", data[i]).toUpperCase();
+					analysis	+= String.format("%c", data[i]);
+				}
+				notes		= String_Notes;
+				beforesize	= size;
+
+				EPlusViewerTreeTableRecord string	= null;
+				if((strVaddr!=null && strPaddr!=null) && (rva!=0 && lma!=0)){
+					string	= new EPlusViewerTreeTableRecord(name, String.format("%08X", raw).toUpperCase(), String.format("%016X", rva).toUpperCase(), String.format("%016X", lma).toUpperCase(), String.format("%08X", offset).toUpperCase(), String.format("%08X", size).toUpperCase(), value, analysis, notes);
+				}else if(strVaddr!=null && rva!=0){
+					string	= new EPlusViewerTreeTableRecord(name, String.format("%08X", raw).toUpperCase(), String.format("%016X", rva).toUpperCase(), String.format("%08X", offset).toUpperCase(), String.format("%08X", size).toUpperCase(), value, analysis, notes);
+				}else{
+					string	= new EPlusViewerTreeTableRecord(name, String.format("%08X", raw).toUpperCase(), String.format("%08X", offset).toUpperCase(), String.format("%08X", size).toUpperCase(), value, analysis, notes);
+				}
+				TreeItem<EPlusViewerTreeTableRecord> string_Item	= new TreeItem<>(string);
+//				string_Item.setExpanded(true);
+				item.getChildren().add(string_Item);
+
+				string.setName(string.getName()+":"+analysis);
+
+				sizeCount	+= size;
 				count++;
 			}
 		}
