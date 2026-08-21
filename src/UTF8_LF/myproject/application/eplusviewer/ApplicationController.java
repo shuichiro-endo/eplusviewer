@@ -849,6 +849,10 @@ public class ApplicationController implements Initializable {
 	private final static int STB_LOCAL				= 0x0;
 	private final static int STB_GLOBAL				= 0x1;
 	private final static int STB_WEAK				= 0x2;
+	private final static int STB_LOOS				= 0xa;
+	private final static int STB_HIOS				= 0xc;
+	private final static int STB_LOPROC				= 0xd;
+	private final static int STB_HIPROC				= 0xf;
 	private final static int STT_NOTYPE				= 0x0;
 	private final static int STT_OBJECT				= 0x1;
 	private final static int STT_FUNC				= 0x2;
@@ -8514,9 +8518,10 @@ public class ApplicationController implements Initializable {
 					analysis	+= "STB_GLOBAL(0x1)"+"\n";
 				}else if((vb>>4)==STB_WEAK){
 					analysis	+= "STB_WEAK(0x2)"+"\n";
-				}else{
-					//データがおかしいので抜ける
-					break;
+				}else if(((byte)(vb>>4)&0x0f)>=STB_LOOS && ((byte)(vb>>4)&0x0f)<=STB_HIOS){
+					analysis	+= "STB_LOOS(0xa)<= 0x"+String.format("%X", ((byte)(vb>>4)&0x0f)).toUpperCase()+" <=STB_HIOS(0xc)"+"\n";
+				}else if(((byte)(vb>>4)&0x0f)>=STB_LOPROC && ((byte)(vb>>4)&0x0f)<=STB_HIPROC){
+					analysis	+= "STB_LOPROC(0xd)<= 0x"+String.format("%X", ((byte)(vb>>4)&0x0f)).toUpperCase()+" <=STB_HIPROC(0xf)"+"\n";
 				}
 				//下位4bit
 				if((vb&0xf)==0){
@@ -8869,9 +8874,10 @@ public class ApplicationController implements Initializable {
 					analysis	+= "STB_GLOBAL(0x1)"+"\n";
 				}else if((vb>>4)==STB_WEAK){
 					analysis	+= "STB_WEAK(0x2)"+"\n";
-				}else{
-					//データがおかしいので抜ける
-					break;
+				}else if(((byte)(vb>>4)&0x0f)>=STB_LOOS && ((byte)(vb>>4)&0x0f)<=STB_HIOS){
+					analysis	+= "STB_LOOS(0xa)<= 0x"+String.format("%X", ((byte)(vb>>4)&0x0f)).toUpperCase()+" <=STB_HIOS(0xc)"+"\n";
+				}else if(((byte)(vb>>4)&0x0f)>=STB_LOPROC && ((byte)(vb>>4)&0x0f)<=STB_HIPROC){
+					analysis	+= "STB_LOPROC(0xd)<= 0x"+String.format("%X", ((byte)(vb>>4)&0x0f)).toUpperCase()+" <=STB_HIPROC(0xf)"+"\n";
 				}
 				//下位4bit
 				if((vb&0xf)==0){
@@ -9291,7 +9297,7 @@ public class ApplicationController implements Initializable {
 				analysis	= "";
 				v			= getStringToInt(value, false);
 				analysis	+= "R_SYM="+(v>>8)+"\n";
-				if(DT_SYMTAB_item!=null && (v>>8)>0){
+				if(DT_SYMTAB_item!=null && (v>>8)>0 && (v>>8)<DT_SYMTAB_item.getChildren().get(1).getChildren().size()){
 					analysis	+= "=>"+DT_SYMTAB_item.getChildren().get(1).getChildren().get(v>>8).getValue().getName()+"\n";;
 
 					//シンボル名を設定
@@ -9588,7 +9594,7 @@ public class ApplicationController implements Initializable {
 				vl			= getStringToLong(value, false);
 				int r_type	= (int)(vl&0xffffffff);
 				analysis	+= "R_SYM="+(vl>>32)+"\n";
-				if(DT_SYMTAB_item!=null && (vl>>32)>0){
+				if(DT_SYMTAB_item!=null && (vl>>32)>0 && (vl>>32)<DT_SYMTAB_item.getChildren().get(1).getChildren().size()){
 					analysis	+= "=>"+DT_SYMTAB_item.getChildren().get(1).getChildren().get((int)(vl>>32)).getValue().getName()+"\n";;
 
 					//シンボル名を設定
@@ -9905,7 +9911,7 @@ public class ApplicationController implements Initializable {
 				analysis	= "";
 				v			= getStringToInt(value, false);
 				analysis	+= "R_SYM="+(v>>8)+"\n";
-				if(DT_SYMTAB_item!=null && (v>>8)>0){
+				if(DT_SYMTAB_item!=null && (v>>8)>0 && (v>>8)<DT_SYMTAB_item.getChildren().get(1).getChildren().size()){
 					analysis	+= "=>"+DT_SYMTAB_item.getChildren().get(1).getChildren().get(v>>8).getValue().getName()+"\n";
 
 					//シンボル名を設定
@@ -10162,7 +10168,7 @@ public class ApplicationController implements Initializable {
 				vl			= getStringToLong(value, false);
 				int r_type	= (int)(vl&0xffffffff);
 				analysis	+= "R_SYM="+(vl>>32)+"\n";
-				if(DT_SYMTAB_item!=null && (vl>>32)>0){
+				if(DT_SYMTAB_item!=null && (vl>>32)>0 && (vl>>32)<DT_SYMTAB_item.getChildren().get(1).getChildren().size()){
 					analysis	+= "=>"+DT_SYMTAB_item.getChildren().get(1).getChildren().get((int)(vl>>32)).getValue().getName()+"\n";;
 
 					//シンボル名を設定
@@ -36084,6 +36090,10 @@ public class ApplicationController implements Initializable {
 					analysis	+= "STB_GLOBAL(0x1)"+"\n";
 				}else if((vb>>4)==STB_WEAK){
 					analysis	+= "STB_WEAK(0x2)"+"\n";
+				}else if(((byte)(vb>>4)&0x0f)>=STB_LOOS && ((byte)(vb>>4)&0x0f)<=STB_HIOS){
+					analysis	+= "STB_LOOS(0xa)<= 0x"+String.format("%X", ((byte)(vb>>4)&0x0f)).toUpperCase()+" <=STB_HIOS(0xc)"+"\n";
+				}else if(((byte)(vb>>4)&0x0f)>=STB_LOPROC && ((byte)(vb>>4)&0x0f)<=STB_HIPROC){
+					analysis	+= "STB_LOPROC(0xd)<= 0x"+String.format("%X", ((byte)(vb>>4)&0x0f)).toUpperCase()+" <=STB_HIPROC(0xf)"+"\n";
 				}
 				//下位4bit
 				if((vb&0xf)==0){
@@ -36521,6 +36531,10 @@ public class ApplicationController implements Initializable {
 					analysis	+= "STB_GLOBAL(0x1)"+"\n";
 				}else if((vb>>4)==STB_WEAK){
 					analysis	+= "STB_WEAK(0x2)"+"\n";
+				}else if(((byte)(vb>>4)&0x0f)>=STB_LOOS && ((byte)(vb>>4)&0x0f)<=STB_HIOS){
+					analysis	+= "STB_LOOS(0xa)<= 0x"+String.format("%X", ((byte)(vb>>4)&0x0f)).toUpperCase()+" <=STB_HIOS(0xc)"+"\n";
+				}else if(((byte)(vb>>4)&0x0f)>=STB_LOPROC && ((byte)(vb>>4)&0x0f)<=STB_HIPROC){
+					analysis	+= "STB_LOPROC(0xd)<= 0x"+String.format("%X", ((byte)(vb>>4)&0x0f)).toUpperCase()+" <=STB_HIPROC(0xf)"+"\n";
 				}
 				//下位4bit
 				if((vb&0xf)==0){
@@ -37197,7 +37211,7 @@ public class ApplicationController implements Initializable {
 					analysis	+= "=>"+ELF_SECTION_HEADER_TABLE_ITEM.getChildren().get(sh.getSh_link_int()).getValue().getName()+"\n";
 				}
 				analysis	+= "R_SYM="+(v>>8)+"\n";
-				if(sh.getSh_link_int()!=0 && (v>>8)>0){
+				if(sh.getSh_link_int()!=0 && (v>>8)>0 && (v>>8)<ELF_SECTION_HEADER_TABLE_ITEM.getChildren().get(sh.getSh_link_int()).getChildren().get(10).getChildren().size()){
 					analysis	+= "=>"+ELF_SECTION_HEADER_TABLE_ITEM.getChildren().get(sh.getSh_link_int()).getChildren().get(10).getChildren().get((v>>8)).getValue().getName()+"\n";
 
 					//シンボル名を設定
@@ -37547,7 +37561,7 @@ public class ApplicationController implements Initializable {
 					analysis	+= "=>"+ELF_SECTION_HEADER_TABLE_ITEM.getChildren().get(sh.getSh_link_int()).getValue().getName()+"\n";
 				}
 				analysis	+= "R_SYM="+(vl>>32)+"\n";
-				if(sh.getSh_link_int()!=0 && (vl>>32)>0){
+				if(sh.getSh_link_int()!=0 && (vl>>32)>0 && (vl>>32)<ELF_SECTION_HEADER_TABLE_ITEM.getChildren().get(sh.getSh_link_int()).getChildren().get(10).getChildren().size()){
 					analysis	+= "=>"+ELF_SECTION_HEADER_TABLE_ITEM.getChildren().get(sh.getSh_link_int()).getChildren().get(10).getChildren().get((int)(vl>>32)).getValue().getName()+"\n";
 
 					//シンボル名を設定
@@ -37915,7 +37929,7 @@ public class ApplicationController implements Initializable {
 					analysis	+= "=>"+ELF_SECTION_HEADER_TABLE_ITEM.getChildren().get(sh.getSh_link_int()).getValue().getName()+"\n";
 				}
 				analysis	+= "R_SYM="+(v>>8)+"\n";
-				if(sh.getSh_link_int()!=0 && (v>>8)>0){
+				if(sh.getSh_link_int()!=0 && (v>>8)>0 && (v>>8)<ELF_SECTION_HEADER_TABLE_ITEM.getChildren().get(sh.getSh_link_int()).getChildren().get(10).getChildren().size()){
 					analysis	+= "=>"+ELF_SECTION_HEADER_TABLE_ITEM.getChildren().get(sh.getSh_link_int()).getChildren().get(10).getChildren().get((v>>8)).getValue().getName()+"\n";
 
 					//シンボル名を設定
@@ -38226,7 +38240,7 @@ public class ApplicationController implements Initializable {
 					analysis	+= "=>"+ELF_SECTION_HEADER_TABLE_ITEM.getChildren().get(sh.getSh_link_int()).getValue().getName()+"\n";
 				}
 				analysis	+= "R_SYM="+(vl>>32)+"\n";
-				if(sh.getSh_link_int()!=0 && (vl>>32)>0){
+				if(sh.getSh_link_int()!=0 && (vl>>32)>0 && (vl>>32)<ELF_SECTION_HEADER_TABLE_ITEM.getChildren().get(sh.getSh_link_int()).getChildren().get(10).getChildren().size()){
 					analysis	+= "=>"+ELF_SECTION_HEADER_TABLE_ITEM.getChildren().get(sh.getSh_link_int()).getChildren().get(10).getChildren().get((int)(vl>>32)).getValue().getName()+"\n";
 
 					//シンボル名を設定
@@ -38639,6 +38653,10 @@ public class ApplicationController implements Initializable {
 					analysis	+= "STB_GLOBAL(0x1)"+"\n";
 				}else if((vb>>4)==STB_WEAK){
 					analysis	+= "STB_WEAK(0x2)"+"\n";
+				}else if(((byte)(vb>>4)&0x0f)>=STB_LOOS && ((byte)(vb>>4)&0x0f)<=STB_HIOS){
+					analysis	+= "STB_LOOS(0xa)<= 0x"+String.format("%X", ((byte)(vb>>4)&0x0f)).toUpperCase()+" <=STB_HIOS(0xc)"+"\n";
+				}else if(((byte)(vb>>4)&0x0f)>=STB_LOPROC && ((byte)(vb>>4)&0x0f)<=STB_HIPROC){
+					analysis	+= "STB_LOPROC(0xd)<= 0x"+String.format("%X", ((byte)(vb>>4)&0x0f)).toUpperCase()+" <=STB_HIPROC(0xf)"+"\n";
 				}
 				//下位4bit
 				if((vb&0xf)==0){
@@ -39078,6 +39096,10 @@ public class ApplicationController implements Initializable {
 					analysis	+= "STB_GLOBAL(0x1)"+"\n";
 				}else if((vb>>4)==STB_WEAK){
 					analysis	+= "STB_WEAK(0x2)"+"\n";
+				}else if(((byte)(vb>>4)&0x0f)>=STB_LOOS && ((byte)(vb>>4)&0x0f)<=STB_HIOS){
+					analysis	+= "STB_LOOS(0xa)<= 0x"+String.format("%X", ((byte)(vb>>4)&0x0f)).toUpperCase()+" <=STB_HIOS(0xc)"+"\n";
+				}else if(((byte)(vb>>4)&0x0f)>=STB_LOPROC && ((byte)(vb>>4)&0x0f)<=STB_HIPROC){
+					analysis	+= "STB_LOPROC(0xd)<= 0x"+String.format("%X", ((byte)(vb>>4)&0x0f)).toUpperCase()+" <=STB_HIPROC(0xf)"+"\n";
 				}
 				//下位4bit
 				if((vb&0xf)==0){
