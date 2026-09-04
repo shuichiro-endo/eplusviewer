@@ -6499,7 +6499,9 @@ public class ApplicationController implements Initializable {
 					//HashMapに格納
 					map.put(tag, value);
 
-				}else if(v==DT_VERDEFNUM ||
+				}else if(v==DT_RELACOUNT ||
+						 v==DT_RELCOUNT ||
+						 v==DT_VERDEFNUM ||
 						 v==DT_VERNEEDNUM){	// カウント
 
 					//0x04	Elf32_Sword	d_val
@@ -7447,7 +7449,9 @@ public class ApplicationController implements Initializable {
 					//HashMapに格納
 					map.put(tag, value);
 
-				}else if(v==DT_VERDEFNUM ||
+				}else if(v==DT_RELACOUNT ||
+						 v==DT_RELCOUNT ||
+						 v==DT_VERDEFNUM ||
 						 v==DT_VERNEEDNUM){	// カウント
 
 					//0x08	Elf64_Xword	d_val
@@ -10808,10 +10812,10 @@ public class ApplicationController implements Initializable {
 
 					if(index==0){
 						analysis	+= "version_index="+index+", version=local";
-						name		+= "version_index="+index+", version=local";
+						name		+= ":version_index="+index+", version=local";
 					}else if(index==1){
 						analysis	+= "version_index="+index+", version=global";
-						name		+= "version_index="+index+", version=global";
+						name		+= ":version_index="+index+", version=global";
 					}else if(index>0 && strVersion!=null){
 						analysis	+= "version_index="+index+", version="+strVersion+", VERSYM_HIDDEN(0x8000)";
 						name		+= ":version_index="+index+", version="+strVersion+", VERSYM_HIDDEN(0x8000)";
@@ -10839,10 +10843,10 @@ public class ApplicationController implements Initializable {
 
 					if(index==0){
 						analysis	+= "version_index="+index+", version=local";
-						name		+= "version_index="+index+", version=local";
+						name		+= ":version_index="+index+", version=local";
 					}else if(index==1){
 						analysis	+= "version_index="+index+", version=global";
-						name		+= "version_index="+index+", version=global";
+						name		+= ":version_index="+index+", version=global";
 					}else if(index>0 && strVersion!=null){
 						analysis	+= "version_index="+index+", version="+strVersion;
 						name		+= ":version_index="+index+", version="+strVersion;
@@ -10870,7 +10874,7 @@ public class ApplicationController implements Initializable {
 						}
 					}else{
 						analysis	+= "version_index="+index;
-						name		+= "version_index="+index;
+						name		+= ":version_index="+index;
 					}
 				}
 				notes		= VERSYM_TABLE_Notes;
@@ -10977,10 +10981,10 @@ public class ApplicationController implements Initializable {
 
 					if(index==0){
 						analysis	+= "version_index="+index+", version=local";
-						name		+= "version_index="+index+", version=local";
+						name		+= ":version_index="+index+", version=local";
 					}else if(index==1){
 						analysis	+= "version_index="+index+", version=global";
-						name		+= "version_index="+index+", version=global";
+						name		+= ":version_index="+index+", version=global";
 					}else if(index>0 && strVersion!=null){
 						analysis	+= "version_index="+index+", version="+strVersion+", VERSYM_HIDDEN(0x8000)";
 						name		+= ":version_index="+index+", version="+strVersion+", VERSYM_HIDDEN(0x8000)";
@@ -11008,10 +11012,10 @@ public class ApplicationController implements Initializable {
 
 					if(index==0){
 						analysis	+= "version_index="+index+", version=local";
-						name		+= "version_index="+index+", version=local";
+						name		+= ":version_index="+index+", version=local";
 					}else if(index==1){
 						analysis	+= "version_index="+index+", version=global";
-						name		+= "version_index="+index+", version=global";
+						name		+= ":version_index="+index+", version=global";
 					}else if(index>0 && strVersion!=null){
 						analysis	+= "version_index="+index+", version="+strVersion;
 						name		+= ":version_index="+index+", version="+strVersion;
@@ -34560,7 +34564,9 @@ public class ApplicationController implements Initializable {
 					//HashMapに格納
 					map.put(tag, value);
 
-				}else if(v==DT_VERDEFNUM ||
+				}else if(v==DT_RELACOUNT ||
+						 v==DT_RELCOUNT ||
+						 v==DT_VERDEFNUM ||
 						 v==DT_VERNEEDNUM){	// カウント
 
 					//0x04	Elf32_Sword	d_val
@@ -35511,7 +35517,9 @@ public class ApplicationController implements Initializable {
 					//HashMapに格納
 					map.put(tag, value);
 
-				}else if(v==DT_VERDEFNUM ||
+				}else if(v==DT_RELACOUNT ||
+						 v==DT_RELCOUNT ||
+						 v==DT_VERDEFNUM ||
 						 v==DT_VERNEEDNUM){	// カウント
 
 					//0x08	Elf64_Xword	d_val
