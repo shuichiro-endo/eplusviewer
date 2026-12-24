@@ -111,8 +111,11 @@
                         <ToolBar prefWidth="300.0" styleClass="eplusviewer-toolbar" >
                           <items>
                               <Button fx:id="idSearch" prefWidth="60.0" mnemonicParsing="false" onAction="#onSearch" text="Search" />
-                              <Button fx:id="idSearchPrevious" prefWidth="75.0" mnemonicParsing="false" onAction="#onSearchPrevious" text="Previous" />
-                              <Button fx:id="idSearchNext" prefWidth="75.0" mnemonicParsing="false" onAction="#onSearchNext" text="Next" />
+                              <Button fx:id="idSearchPrevious10" prefWidth="35.0" mnemonicParsing="false" onAction="#onSearchPrevious10" text="&lt;&lt;" />
+                              <Button fx:id="idSearchPrevious" prefWidth="35.0" mnemonicParsing="false" onAction="#onSearchPrevious" text="&lt;" />
+                              <Button fx:id="idSearchNext" prefWidth="35.0" mnemonicParsing="false" onAction="#onSearchNext" text="&gt;" />
+                              <Button fx:id="idSearchNext10" prefWidth="35.0" mnemonicParsing="false" onAction="#onSearchNext10" text="&gt;&gt;" />
+                              <CheckBox fx:id="idMatchCase" prefWidth="90.0" mnemonicParsing="false" text="Match Case" />
                           </items>
                         </ToolBar>
                      </children>
