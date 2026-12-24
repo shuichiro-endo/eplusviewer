@@ -95,6 +95,28 @@
                         <Button fx:id="idDisasm" mnemonicParsing="false" onAction="#onDisasm" text="Disasm" />
                     </items>
                   </ToolBar>
+                  <VBox prefHeight="65.0" prefWidth="200.0">
+                     <children>
+                        <TextField fx:id="idSearchText" prefHeight="5.0" prefWidth="200.0" promptText="Search query"/>
+                        <HBox prefHeight="5.0" prefWidth="200.0">
+                           <children>
+                              <CheckBox fx:id="idSearchName" mnemonicParsing="false" text="Name" />
+                              <CheckBox fx:id="idSearchRaw" mnemonicParsing="false" text="Raw" />
+                              <CheckBox fx:id="idSearchVMA" mnemonicParsing="false" text="VMA" />
+                              <!-- <CheckBox fx:id="idSearchLMA" mnemonicParsing="false" text="LMA" /> -->
+                              <CheckBox fx:id="idSearchValue" mnemonicParsing="false" text="Value" />
+                              <CheckBox fx:id="idSearchAnalysis" mnemonicParsing="false" text="Analysis" />
+                           </children>
+                        </HBox>
+                        <ToolBar prefHeight="45.0" prefWidth="200.0" styleClass="eplusviewer-toolbar" >
+                          <items>
+                              <Button fx:id="idSearch" mnemonicParsing="false" onAction="#onSearch" text="Search" />
+                              <Button fx:id="idSearchPrevious" mnemonicParsing="false" onAction="#onSearchPrevious" text="Previous" />
+                              <Button fx:id="idSearchNext" mnemonicParsing="false" onAction="#onSearchNext" text="Next" />
+                          </items>
+                        </ToolBar>
+                     </children>
+                  </VBox>
                   <TextArea fx:id="idConsole" editable="false" prefHeight="265.0" prefWidth="261.0" promptText="Console" styleClass="console" />
                </children>
             </VBox>

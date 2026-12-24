@@ -312,6 +312,10 @@
 	-fx-background-color: #585858;
 }
 
+.hbox {
+	-fx-background-color: #303030;
+}
+
 .vbox {
 	-fx-background-color: #303030;
 }
@@ -331,6 +335,29 @@
 
 .button:pressed {
 	-fx-background-color: #505050;
+}
+
+.check-box {
+	-fx-background-color: #303030;
+	-fx-text-fill: #e0e0e0;
+}
+
+.check-box .box {
+	-fx-background-color: #404040;
+	-fx-text-fill: #e0e0e0;
+}
+
+.check-box:selected .mark {
+	-fx-background-color: #e0e0e0;
+}
+
+.check-box:selected .box {
+	-fx-background-color: #707070;
+}
+
+.text-field {
+	-fx-background-color: #505050;
+	-fx-text-fill: #e0e0e0;
 }
 
 .text-area {
