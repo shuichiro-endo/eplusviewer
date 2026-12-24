@@ -216,8 +216,8 @@ public class ApplicationController implements Initializable {
 	@FXML
 	private CheckBox idSearchVMA;
 
-//	@FXML
-//	private CheckBox idSearchLMA;
+	@FXML
+	private CheckBox idSearchLMA;
 
 	@FXML
 	private CheckBox idSearchValue;
@@ -1742,12 +1742,12 @@ public class ApplicationController implements Initializable {
 				}
 			}
 
-/*			if(addFlag==false && idSearchLMA.isSelected()) {
-				if(containsIgnoreCase(record.getRVA(), query)) {
+			if(addFlag==false && idSearchLMA.isSelected()) {
+				if(containsIgnoreCase(record.getLMA(), query)) {
 					results.add(item);
 					addFlag	= true;
 				}
-			}*/
+			}
 
 			if(addFlag==false && idSearchValue.isSelected()) {
 				if(containsIgnoreCase(record.getValue(), query)) {
@@ -1819,11 +1819,11 @@ public class ApplicationController implements Initializable {
 			if(matchesIndex>0) {
 				matchesIndex	-= 1;
 				selectAndShow(idEPlusViewerTreeTableView, matches.get(matchesIndex));
-				idConsole.setText("Search query found: " + (matchesIndex+1) + " / " + matches.size());
+				idConsole.setText("Search results found: " + (matchesIndex+1) + " / " + matches.size());
 			}else {
 				matchesIndex	= 0;
 				selectAndShow(idEPlusViewerTreeTableView, matches.get(matchesIndex));
-				idConsole.setText("Search query found: " + (matchesIndex+1) + " / " + matches.size() + "\nStart of search results" );
+				idConsole.setText("Search results found: " + (matchesIndex+1) + " / " + matches.size() + "\nStart of search results" );
 			}
 		}
 	}
@@ -1836,11 +1836,11 @@ public class ApplicationController implements Initializable {
 			if(matchesIndex>=matches.size()-1) {
 				matchesIndex	= matches.size()-1;
 				selectAndShow(idEPlusViewerTreeTableView, matches.get(matchesIndex));
-				idConsole.setText("Search query found: " + (matchesIndex+1) + " / " + matches.size() + "\nEnd of search results");
+				idConsole.setText("Search results found: " + (matchesIndex+1) + " / " + matches.size() + "\nEnd of search results");
 			}else {
 				matchesIndex	+= 1;
 				selectAndShow(idEPlusViewerTreeTableView, matches.get(matchesIndex));
-				idConsole.setText("Search query found: " + (matchesIndex+1) + " / " + matches.size());
+				idConsole.setText("Search results found: " + (matchesIndex+1) + " / " + matches.size());
 			}
 		}
 	}

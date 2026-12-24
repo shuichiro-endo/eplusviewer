@@ -100,19 +100,19 @@
                         <TextField fx:id="idSearchText" prefHeight="5.0" prefWidth="200.0" promptText="Search query"/>
                         <HBox prefHeight="5.0" prefWidth="200.0">
                            <children>
-                              <CheckBox fx:id="idSearchName" mnemonicParsing="false" text="Name" />
-                              <CheckBox fx:id="idSearchRaw" mnemonicParsing="false" text="Raw" />
-                              <CheckBox fx:id="idSearchVMA" mnemonicParsing="false" text="VMA" />
-                              <!-- <CheckBox fx:id="idSearchLMA" mnemonicParsing="false" text="LMA" /> -->
-                              <CheckBox fx:id="idSearchValue" mnemonicParsing="false" text="Value" />
-                              <CheckBox fx:id="idSearchAnalysis" mnemonicParsing="false" text="Analysis" />
+                              <CheckBox fx:id="idSearchName" prefHeight="5.0" prefWidth="80.0" mnemonicParsing="false" text="Name" />
+                              <CheckBox fx:id="idSearchRaw" prefHeight="5.0" prefWidth="80.0" mnemonicParsing="false" text="Raw" />
+                              <CheckBox fx:id="idSearchVMA" prefHeight="5.0" prefWidth="80.0" mnemonicParsing="false" text="VMA" />
+                              <CheckBox fx:id="idSearchLMA" prefHeight="5.0" prefWidth="80.0" mnemonicParsing="false" text="LMA" />
+                              <CheckBox fx:id="idSearchValue" prefHeight="5.0" prefWidth="80.0" mnemonicParsing="false" text="Value" />
+                              <CheckBox fx:id="idSearchAnalysis" prefHeight="5.0" prefWidth="80.0" mnemonicParsing="false" text="Analysis" />
                            </children>
                         </HBox>
                         <ToolBar prefHeight="45.0" prefWidth="200.0" styleClass="eplusviewer-toolbar" >
                           <items>
-                              <Button fx:id="idSearch" mnemonicParsing="false" onAction="#onSearch" text="Search" />
-                              <Button fx:id="idSearchPrevious" mnemonicParsing="false" onAction="#onSearchPrevious" text="Previous" />
-                              <Button fx:id="idSearchNext" mnemonicParsing="false" onAction="#onSearchNext" text="Next" />
+                              <Button fx:id="idSearch" prefWidth="65.0" mnemonicParsing="false" onAction="#onSearch" text="Search" />
+                              <Button fx:id="idSearchPrevious" prefWidth="65.0" mnemonicParsing="false" onAction="#onSearchPrevious" text="Previous" />
+                              <Button fx:id="idSearchNext" prefWidth="65.0" mnemonicParsing="false" onAction="#onSearchNext" text="Next" />
                           </items>
                         </ToolBar>
                      </children>
