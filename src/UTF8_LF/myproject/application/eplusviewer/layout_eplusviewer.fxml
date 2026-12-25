@@ -97,7 +97,10 @@
                   </ToolBar>
                   <VBox prefWidth="300.0">
                      <children>
-                        <TextField fx:id="idSearchText" prefWidth="300.0" promptText="Search query"/>
+                        <HBox prefWidth="300.0">
+                           <TextField fx:id="idSearchQuery" HBox.hgrow="ALWAYS" maxWidth="Infinity" promptText="Search query"/>
+                           <Button fx:id="idSearchQueryClear" prefWidth="60.0" mnemonicParsing="false" onAction="#onSearchQueryClear" text="Clear" />
+                        </HBox>
                         <HBox prefWidth="300.0">
                            <children>
                               <CheckBox fx:id="idSearchName" prefWidth="80.0" mnemonicParsing="false" text="Name" />
