@@ -50,10 +50,12 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TextInputDialog;
+import javafx.scene.control.TextFormatter;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TreeItem;
 import javafx.scene.control.TreeTableColumn;
+import javafx.scene.control.TreeTableRow;
 import javafx.scene.control.TreeTableView;
 
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -3773,6 +3775,14 @@ public class ApplicationController implements Initializable {
 		}
 	};
 
+	private void setExpandedRecursively(TreeItem<EPlusViewerTreeTableRecord> item, boolean expanded) {
+		item.setExpanded(expanded);
+
+		for(TreeItem<EPlusViewerTreeTableRecord> child: item.getChildren()) {
+			setExpandedRecursively(child, expanded);
+		}
+	}
+
 	private void ePlusViewerTreeTableShow() {
 
 		/*
@@ -3908,7 +3918,36 @@ public class ApplicationController implements Initializable {
 		idEPlusViewerTreeTableView.getColumns().set(8, idEPlusViewerTreeTableColumnAnalysis);
 		idEPlusViewerTreeTableView.getColumns().set(9, idEPlusViewerTreeTableColumnNotes);
 
-		idEPlusViewerTreeTableColumnName.setCellFactory(TextFieldTreeTableCell.forTreeTableColumn());
+		idEPlusViewerTreeTableColumnName.setCellFactory(column -> {
+			TextFieldTreeTableCell<EPlusViewerTreeTableRecord, String> cell	= new TextFieldTreeTableCell<>(TextFormatter.IDENTITY_STRING_CONVERTER);
+
+			MenuItem expandItem	= new MenuItem("Expand All");
+			expandItem.setOnAction(event -> {
+				TreeItem<EPlusViewerTreeTableRecord> item	= cell.getTreeTableRow().getTreeItem();
+				if(item != null) {
+					setExpandedRecursively(item, true);
+				}
+			});
+
+			MenuItem collapseItem	= new MenuItem("Collapse All");
+			collapseItem.setOnAction(event -> {
+				TreeItem<EPlusViewerTreeTableRecord> item	= cell.getTreeTableRow().getTreeItem();
+				if(item != null) {
+					setExpandedRecursively(item, false);
+				}
+			});
+
+			ContextMenu menu = new ContextMenu(expandItem, collapseItem);
+
+			cell.setOnContextMenuRequested(event -> {
+				if(!cell.isEmpty()) {
+					menu.show(cell, event.getScreenX(), event.getScreenY());
+					event.consume();
+				}
+			});
+
+			return cell;
+		});
 		idEPlusViewerTreeTableColumnCheck.setCellFactory(TextFieldTreeTableCell.forTreeTableColumn());
 		idEPlusViewerTreeTableColumnRaw.setCellFactory(TextFieldTreeTableCell.forTreeTableColumn());
 		idEPlusViewerTreeTableColumnRVA.setCellFactory(TextFieldTreeTableCell.forTreeTableColumn());
