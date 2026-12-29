@@ -11583,7 +11583,7 @@ public class ApplicationController implements Initializable {
 			int addr32		= 0;
 
 			//エントリカウント
-			int entryCount	= getStringToInt(getVaddrToFileoffset(strVerDefNum, false), false);
+			int entryCount	= getStringToInt(strVerDefNum, false);
 
 			//データ取得用
 			int dataSize	= ELF32_VERDEF_SIZE;
@@ -11981,7 +11981,7 @@ public class ApplicationController implements Initializable {
 			int addr32			= startAddr32;
 
 			//エントリカウント
-			int entryCount	= (int)getStringToLong(getVaddrToFileoffset(strVerDefNum, false), false);
+			int entryCount	= (int)getStringToLong(strVerDefNum, false);
 
 			//データ取得用
 			int dataSize	= ELF64_VERDEF_SIZE;
@@ -12788,7 +12788,7 @@ public class ApplicationController implements Initializable {
 			int addr32		= 0;
 
 			//エントリカウント
-			int entryCount	= getStringToInt(getVaddrToFileoffset(strVerNeedNum, false), false);
+			int entryCount	= getStringToInt(strVerNeedNum, false);
 
 			//サイズ取得用
 			int strDataSize	= getStringToInt(strStrDataSize, false);
@@ -13106,7 +13106,7 @@ public class ApplicationController implements Initializable {
 			int addr32			= startAddr32;
 
 			//エントリカウント
-			int entryCount	= (int)getStringToLong(getVaddrToFileoffset(strVerNeedNum, false), false);
+			int entryCount	= (int)getStringToLong(strVerNeedNum, false);
 
 			//サイズ取得用
 			int strDataSize	= (int)getStringToLong(strStrDataSize, false);
